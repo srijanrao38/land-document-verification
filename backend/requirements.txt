@@ -1,0 +1,19 @@
+Django>=5.1,<6.1
+djangorestframework>=3.15,<4
+django-cors-headers>=4.4,<5
+psycopg[binary]>=3.2,<4
+Pillow>=10.4,<13
+pypdf>=5,<7
+reportlab>=4.2,<5
+PyMuPDF>=1.24,<2
+gunicorn>=23,<24
+whitenoise>=6.8,<7
+
+# Optional AI runtime (install separately on GPU/worker hosts):
+# paddleocr
+# paddlepaddle
+# transformers
+# sentence-transformers
+# faiss-cpu
+# ultralytics
+# opencv-python-headless
