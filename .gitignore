@@ -4,8 +4,14 @@ __pycache__/
 *.py[cod]
 *.sqlite3
 media/
+staticfiles/
 node_modules/
 dist/
 .pytest_cache/
 .coverage
-
+*.pt
+test-media/
+frontend/frontend/
+.vscode/
+backend/artifacts/
+backend/ledger.jsonl

@@ -21,7 +21,7 @@ def _footer(canvas, document):
     canvas.line(18 * mm, 13 * mm, A4[0] - 18 * mm, 13 * mm)
     canvas.setFillColor(colors.HexColor("#66736a"))
     canvas.setFont("Helvetica", 7.5)
-    canvas.drawString(18 * mm, 8.5 * mm, "Dhara Verify - Decision support only")
+    canvas.drawString(18 * mm, 8.5 * mm, "LandGuard AI - Decision support only")
     canvas.drawRightString(A4[0] - 18 * mm, 8.5 * mm, f"Page {document.page}")
     canvas.restoreState()
 
@@ -36,7 +36,7 @@ def build_verification_report(job) -> bytes:
         topMargin=16 * mm,
         bottomMargin=20 * mm,
         title=f"Land document verification {job.id}",
-        author="Dhara Verify",
+        author="LandGuard AI",
     )
     base = getSampleStyleSheet()
     title_style = ParagraphStyle(

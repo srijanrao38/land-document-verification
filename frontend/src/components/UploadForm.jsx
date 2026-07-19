@@ -18,7 +18,7 @@ export default function UploadForm({ busy, onSubmit }) {
     <form className="upload-card" onSubmit={submit}>
       <div className="section-label">New verification</div>
       <h2>Upload a land record</h2>
-      <p className="muted">PDF, PNG, or JPEG · maximum 20 MB</p>
+      <p className="muted">PDF, PNG, or JPEG - maximum 20 MB</p>
 
       <label className="field-label" htmlFor="document-type">Document type</label>
       <select id="document-type" value={documentType} onChange={(e) => setDocumentType(e.target.value)}>
@@ -30,7 +30,7 @@ export default function UploadForm({ busy, onSubmit }) {
       </select>
 
       <button className={`dropzone ${file ? "has-file" : ""}`} type="button" onClick={() => inputRef.current?.click()}>
-        <span className="upload-mark">↑</span>
+        <span className="upload-mark">UP</span>
         <strong>{file ? file.name : "Choose a document"}</strong>
         <span>{file ? `${(file.size / 1024 / 1024).toFixed(2)} MB` : "Click to browse from your device"}</span>
       </button>
@@ -43,7 +43,7 @@ export default function UploadForm({ busy, onSubmit }) {
       />
 
       <button className="assisted-toggle" type="button" onClick={() => setShowFields(!showFields)}>
-        {showFields ? "− Hide" : "+ Add"} known details <span>helps local testing</span>
+        {showFields ? "- Hide" : "+ Add"} known details <span>helps local testing</span>
       </button>
       {showFields && (
         <div className="field-grid">
@@ -57,9 +57,8 @@ export default function UploadForm({ busy, onSubmit }) {
       )}
 
       <button className="primary" disabled={!file || busy} type="submit">
-        {busy ? "Checking document…" : "Verify document"}
+        {busy ? "Checking document..." : "Verify document"}
       </button>
     </form>
   );
 }
-

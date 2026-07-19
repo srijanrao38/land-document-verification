@@ -1,0 +1,224 @@
+[13/Jul/2026 13:49:46] "GET /api/health/ HTTP/1.1" 200 54
+[13/Jul/2026 13:49:47,013] - Broken pipe from ('127.0.0.1', 52466)
+[13/Jul/2026 13:50:49] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 13:50:49] "GET /api/capabilities/ HTTP/1.1" 200 856
+INFO: Could not find files for the given pattern(s).
+D:\land-doc\backend\.venv\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[32mCreating model: ('PP-LCNet_x1_0_doc_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_doc_ori`.[0m
+[32mCreating model: ('UVDoc', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\UVDoc`.[0m
+[32mCreating model: ('PP-LCNet_x1_0_textline_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_textline_ori`.[0m
+[32mCreating model: ('PP-OCRv6_medium_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_det`.[0m
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_rec`.[0m
+[13/Jul/2026 13:53:08] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 13:53:08] "GET /api/capabilities/ HTTP/1.1" 200 856
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 7500.87it/s]
+[13/Jul/2026 13:53:24] "GET /api/capabilities/ HTTP/1.1" 200 857
+[13/Jul/2026 13:53:24] "GET /api/capabilities/ HTTP/1.1" 200 857
+[13/Jul/2026 13:53:32] "GET /api/health/ HTTP/1.1" 200 54
+[13/Jul/2026 13:53:32,642] - Broken pipe from ('127.0.0.1', 63146)
+[13/Jul/2026 13:54:07] "GET /api/capabilities/ HTTP/1.1" 200 857
+[13/Jul/2026 13:54:07] "GET /api/capabilities/ HTTP/1.1" 200 857
+[13/Jul/2026 13:54:07] "GET /api/capabilities/ HTTP/1.1" 200 857
+[13/Jul/2026 13:54:07] "GET /api/capabilities/ HTTP/1.1" 200 857
+[13/Jul/2026 13:54:07] "GET /api/capabilities/ HTTP/1.1" 200 857
+[13/Jul/2026 13:54:07] "GET /api/capabilities/ HTTP/1.1" 200 857
+[32mCreating model: ('PP-LCNet_x1_0_doc_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_doc_ori`.[0m
+[32mCreating model: ('UVDoc', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\UVDoc`.[0m
+[32mCreating model: ('PP-LCNet_x1_0_textline_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_textline_ori`.[0m
+[32mCreating model: ('PP-OCRv6_medium_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_det`.[0m
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_rec`.[0m
+[13/Jul/2026 13:55:54] "POST /api/verifications/ HTTP/1.1" 201 4294
+[13/Jul/2026 14:08:09] "GET /api/verifications/9df95732-e811-4a54-ba84-ab67651c5d6b/report/ HTTP/1.1" 200 4192
+[32mCreating model: ('PP-LCNet_x1_0_doc_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_doc_ori`.[0m
+[32mCreating model: ('UVDoc', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\UVDoc`.[0m
+[32mCreating model: ('PP-LCNet_x1_0_textline_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_textline_ori`.[0m
+[32mCreating model: ('PP-OCRv6_medium_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_det`.[0m
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_rec`.[0m
+[13/Jul/2026 14:19:54] "POST /api/verifications/ HTTP/1.1" 201 4010
+[32mCreating model: ('PP-LCNet_x1_0_doc_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_doc_ori`.[0m
+[32mCreating model: ('UVDoc', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\UVDoc`.[0m
+[32mCreating model: ('PP-LCNet_x1_0_textline_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_textline_ori`.[0m
+[32mCreating model: ('PP-OCRv6_medium_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_det`.[0m
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_rec`.[0m
+[13/Jul/2026 14:23:18] "POST /api/verifications/ HTTP/1.1" 201 3994
+[13/Jul/2026 14:30:32] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:30:32] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:30:33] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:30:33] "GET /api/capabilities/ HTTP/1.1" 200 856
+[32mCreating model: ('PP-LCNet_x1_0_doc_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_doc_ori`.[0m
+[32mCreating model: ('UVDoc', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\UVDoc`.[0m
+[32mCreating model: ('PP-LCNet_x1_0_textline_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_textline_ori`.[0m
+[32mCreating model: ('PP-OCRv6_medium_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_det`.[0m
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_rec`.[0m
+[13/Jul/2026 14:30:57] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:30:57] "GET /api/capabilities/ HTTP/1.1" 200 856
+[32mCreating model: ('PP-LCNet_x1_0_doc_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_doc_ori`.[0m
+[32mCreating model: ('UVDoc', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\UVDoc`.[0m
+[32mCreating model: ('PP-LCNet_x1_0_textline_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_textline_ori`.[0m
+[32mCreating model: ('PP-OCRv6_medium_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_det`.[0m
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_rec`.[0m
+[13/Jul/2026 14:32:43] "POST /api/verifications/ HTTP/1.1" 201 4010
+[13/Jul/2026 14:37:30] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:30] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:31] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:31] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:31] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:31] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:31] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:31] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:31] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:31] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:31] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:31] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:31] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:31] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:32] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:32] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:32] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:32] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:32] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:32] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:32] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:37:32] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:38:37] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:38:37] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:38:56] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:38:56] "GET /api/capabilities/ HTTP/1.1" 200 856
+[32mCreating model: ('PP-LCNet_x1_0_doc_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_doc_ori`.[0m
+[32mCreating model: ('UVDoc', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\UVDoc`.[0m
+[32mCreating model: ('PP-LCNet_x1_0_textline_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_textline_ori`.[0m
+[32mCreating model: ('PP-OCRv6_medium_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_det`.[0m
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_rec`.[0m
+[13/Jul/2026 14:40:05] "POST /api/verifications/ HTTP/1.1" 201 3020
+[13/Jul/2026 14:59:18] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:59:19] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:59:27] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 14:59:27] "GET /api/capabilities/ HTTP/1.1" 200 856
+[32mCreating model: ('PP-LCNet_x1_0_doc_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_doc_ori`.[0m
+[32mCreating model: ('UVDoc', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\UVDoc`.[0m
+[32mCreating model: ('PP-LCNet_x1_0_textline_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_textline_ori`.[0m
+[32mCreating model: ('PP-OCRv6_medium_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_det`.[0m
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_rec`.[0m
+[13/Jul/2026 15:01:32] "POST /api/verifications/ HTTP/1.1" 201 3111
+[13/Jul/2026 15:01:49] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 15:01:49] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 15:14:36] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 15:14:36] "GET /api/capabilities/ HTTP/1.1" 200 856
+[32mCreating model: ('PP-LCNet_x1_0_doc_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_doc_ori`.[0m
+[32mCreating model: ('UVDoc', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\UVDoc`.[0m
+[32mCreating model: ('PP-LCNet_x1_0_textline_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_textline_ori`.[0m
+[32mCreating model: ('PP-OCRv6_medium_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_det`.[0m
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_rec`.[0m
+[13/Jul/2026 15:17:38] "POST /api/verifications/ HTTP/1.1" 201 3111
+[13/Jul/2026 15:18:10] "GET /api/verifications/a2d7511b-c77f-4749-8dc4-05cd972a1656/report/ HTTP/1.1" 200 4117
+[13/Jul/2026 15:18:31] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 15:18:31] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 15:20:41] "GET /admin HTTP/1.1" 301 0
+[13/Jul/2026 15:20:41] "GET /admin/ HTTP/1.1" 302 0
+[13/Jul/2026 15:20:42] "GET /admin/login/?next=/admin/ HTTP/1.1" 200 4084
+[13/Jul/2026 15:20:42] "GET /static/admin/css/dark_mode.css HTTP/1.1" 200 3538
+[13/Jul/2026 15:20:42] "GET /static/admin/css/login.css HTTP/1.1" 200 951
+[13/Jul/2026 15:20:42] "GET /static/admin/css/nav_sidebar.css HTTP/1.1" 200 2810
+[13/Jul/2026 15:20:42] "GET /static/admin/css/responsive.css HTTP/1.1" 200 16273
+[13/Jul/2026 15:20:42] "GET /static/admin/css/base.css HTTP/1.1" 200 23100
+[13/Jul/2026 15:20:42] "GET /static/admin/js/theme.js HTTP/1.1" 200 1653
+[13/Jul/2026 15:20:42] "GET /static/admin/js/nav_sidebar.js HTTP/1.1" 200 3063
+Not Found: /favicon.ico
+[13/Jul/2026 15:20:42] "GET /favicon.ico HTTP/1.1" 404 2667
+[13/Jul/2026 15:20:46] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 15:20:46] "GET /api/capabilities/ HTTP/1.1" 200 856
+[32mCreating model: ('PP-LCNet_x1_0_doc_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_doc_ori`.[0m
+[32mCreating model: ('UVDoc', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\UVDoc`.[0m
+[32mCreating model: ('PP-LCNet_x1_0_textline_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_textline_ori`.[0m
+[32mCreating model: ('PP-OCRv6_medium_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_det`.[0m
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_rec`.[0m
+[13/Jul/2026 15:23:36] "POST /api/verifications/ HTTP/1.1" 201 3095
+[32mCreating model: ('PP-LCNet_x1_0_doc_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_doc_ori`.[0m
+[32mCreating model: ('UVDoc', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\UVDoc`.[0m
+[32mCreating model: ('PP-LCNet_x1_0_textline_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_textline_ori`.[0m
+[32mCreating model: ('PP-OCRv6_medium_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_det`.[0m
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_rec`.[0m
+[13/Jul/2026 15:27:02] "POST /api/verifications/ HTTP/1.1" 201 3095
+Not Found: /media/
+[13/Jul/2026 15:28:39] "GET /media/ HTTP/1.1" 404 2832
+Not Found: /media/4bf52c07-e848-416d-88f3-bd322ccdbee0.jpg
+[13/Jul/2026 15:28:45] "GET /media/4bf52c07-e848-416d-88f3-bd322ccdbee0.jpg HTTP/1.1" 404 3000
+Not Found: /api/
+[13/Jul/2026 15:28:53] "GET /api/ HTTP/1.1" 404 4480
+Forbidden: /api/trusted-documents/
+[13/Jul/2026 15:28:57] "GET /api/trusted-documents/ HTTP/1.1" 403 58
+Method Not Allowed: /api/verifications/
+[13/Jul/2026 15:29:01] "GET /api/verifications/ HTTP/1.1" 405 40
+[13/Jul/2026 15:29:09] "GET /api/verifications/6ad505c0-3dfe-45cf-bf6b-39b8b7cabbea/ HTTP/1.1" 200 3095
+[13/Jul/2026 15:29:19] "GET /admin/ HTTP/1.1" 302 0
+[13/Jul/2026 15:29:19] "GET /admin/login/?next=/admin/ HTTP/1.1" 200 4084
+[13/Jul/2026 15:29:59] "POST /admin/login/?next=/admin/ HTTP/1.1" 200 4252
+[13/Jul/2026 15:30:26] "POST /admin/login/?next=/admin/ HTTP/1.1" 200 4252
+[13/Jul/2026 15:30:30] "GET /api/capabilities/ HTTP/1.1" 200 856
+[13/Jul/2026 15:30:30] "GET /api/capabilities/ HTTP/1.1" 200 856
+[32mCreating model: ('PP-LCNet_x1_0_doc_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_doc_ori`.[0m
+[32mCreating model: ('UVDoc', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\UVDoc`.[0m
+[32mCreating model: ('PP-LCNet_x1_0_textline_ori', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-LCNet_x1_0_textline_ori`.[0m
+[32mCreating model: ('PP-OCRv6_medium_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_det`.[0m
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\SRIJAN S RAO\.paddlex\official_models\PP-OCRv6_medium_rec`.[0m

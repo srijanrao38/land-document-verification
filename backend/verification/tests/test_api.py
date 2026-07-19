@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from unittest.mock import patch
 
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -9,7 +10,7 @@ from rest_framework.test import APITestCase
 from verification.models import LedgerEntry, TrustedDocument
 
 
-@override_settings(MEDIA_ROOT="/tmp/land-doc-test-media")
+@override_settings(MEDIA_ROOT=Path(__file__).resolve().parents[3] / "test-media")
 class VerificationAPITests(APITestCase):
     document_bytes = b"%PDF-1.4\nsame trusted document bytes"
 
@@ -53,7 +54,7 @@ class VerificationAPITests(APITestCase):
         )
         self.assertEqual(response.status_code, 201, response.data)
         self.assertEqual(response.data["status"], "completed")
-        self.assertEqual(response.data["result"]["verdict"], "verified", response.data["result"])
+        self.assertEqual(response.data["result"]["verdict"], "already_exists", response.data["result"])
         self.assertTrue(response.data["result"]["blockchain"]["verified"])
         self.assertEqual(response.data["result"]["knowledge_base"]["similarity"], 1.0)
 
@@ -64,7 +65,7 @@ class VerificationAPITests(APITestCase):
             "/api/verifications/",
             {
                 "document_type": "rtc",
-                "uploaded_file": SimpleUploadedFile("upload.pdf", self.document_bytes, "application/pdf"),
+                "uploaded_file": SimpleUploadedFile("upload.pdf", b"%PDF-1.4\ndifferent bytes for testing assisted fields", "application/pdf"),
                 "input_fields": json.dumps({
                     "owner_name": "Nithin Kumar", "survey_number": "125",
                     "village": "Kadri", "land_area": "2 Acres",

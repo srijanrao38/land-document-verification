@@ -2,19 +2,42 @@
 
 An explainable MVP for AI-assisted land-document verification. It accepts an RTC, sale deed, mutation record, survey sketch, or ownership certificate; extracts known fields; compares them with a curated trusted dataset; checks a content hash; scores review signals; and produces a PDF report.
 
+## Project status
+
+This repository is ready to present as a major-project MVP. The completed scope is an end-to-end Django REST + React system with document upload, trusted-record ingestion, explainable verification scoring, local hash anchoring, duplicate/risk signals, and PDF report generation.
+
+The advanced AI and production blockchain interfaces are intentionally model-ready adapters unless the required trained weights, datasets, and Fabric gateway configuration are supplied. The app exposes those limitations in API responses and the UI instead of presenting fallback logic as a real trained model.
+
 ## What works now
 
 - Django REST API for trusted originals and uploaded verification jobs
 - PDF text extraction, with a PaddleOCR adapter for images when its optional runtime is installed
 - Kannada/English label-based extraction fallback behind a model-ready interface
+- Deterministic trusted-knowledge-base training artifact via `python manage.py train_knowledge_base`
 - Field-level trusted-record similarity and duplicate-name signals
 - Transparent rule-based fraud signals and weighted decision output
-- SHA-256 anchoring through a local ledger adapter
+- SHA-256 anchoring through the Django ledger table and append-only local chain ledger
 - PDF verification report
 - React upload and evidence dashboard
 - SQLite for zero-configuration development and PostgreSQL configuration for deployment
 
 The API never presents fallback logic as an AI model. Every result includes `engine`, `backend`, and `limitations` fields. LayoutLMv3 + IndicBERT, Sentence-BERT/FAISS, an autoencoder, YOLOv8, and Hyperledger Fabric are the next integration milestones; their interfaces and result slots are already represented, but no fabricated model result is returned.
+
+## Prompt compliance map
+
+| Prompt module | Current implementation |
+|---|---|
+| PaddleOCR OCR | Image/scanned-PDF adapter runs when PaddleOCR is installed; PDF text extraction works by default. |
+| OpenCV preprocessing | Capability check is exposed; heavy preprocessing is left to the OCR/YOLO runtimes when installed. |
+| LayoutLMv3 + IndicBERT | Model-ready extraction interface with explicit fallback when model paths are not configured. |
+| Trusted knowledge base training | Trusted documents are stored in the database and can be indexed with `train_knowledge_base`. |
+| Sentence-BERT + FAISS | Uses local model files when configured; otherwise falls back to deterministic normalized similarity without network calls. |
+| Autoencoder fraud detection | Uses PyTorch autoencoder when available, with deterministic reconstruction fallback and explainable rule signals. |
+| YOLOv8 boundary detection | Survey-sketch adapter runs when Ultralytics and weights are configured; otherwise returns a safe `not_run` status. |
+| Hyperledger Fabric | HTTP gateway adapter is implemented for `FABRIC_GATEWAY_URL`; local chain ledger is used for development. |
+| SHA-256 | Trusted and uploaded documents are hashed. Trusted originals are anchored; uploaded hashes are verified against the ledger. |
+| Django REST + React | Implemented end-to-end with upload, results, capabilities, retry, and PDF report endpoints. |
+| PostgreSQL | Supported through environment variables; SQLite remains the zero-config local default. |
 
 ## Run locally
 
@@ -49,6 +72,13 @@ Use Django admin, or send multipart form data to `POST /api/trusted-documents/` 
 - optional `taluk`, `district`, `mutation_number`, `registration_number`
 
 Only trusted-document ingestion anchors a hash. Citizen uploads are looked up against the ledger and are never silently enrolled as trusted originals.
+
+Build the local knowledge-base artifact after adding trusted records:
+
+```powershell
+cd backend
+python manage.py train_knowledge_base
+```
 
 ## API
 
@@ -86,4 +116,3 @@ npm.cmd run build
 7. Add authentication, roles, audit logs, malware scanning, encryption, retention rules, and signed reports.
 
 This tool is decision support. A high score is not proof of title, and a low score is not proof of fraud.
-

@@ -2,7 +2,10 @@ from django.db import transaction
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
-from .models import DOCUMENT_TYPES, LedgerEntry, TrustedDocument, VerificationJob
+from .models import (
+    DOCUMENT_TYPES, LedgerEntry, TrustedDocument, VerificationJob,
+    LandParcel, OwnershipTransaction, TransferRequest
+)
 from .services.hashing import sha256_file
 from .services.ledger import get_ledger
 from .services.pipeline import VerificationPipeline
@@ -91,4 +94,47 @@ class VerificationJobSerializer(serializers.ModelSerializer):
 class LedgerEntrySerializer(serializers.ModelSerializer):
     class Meta:
         model = LedgerEntry
-        fields = ["content_hash", "survey_number", "owner_name", "transaction_id", "created_at"]
+        fields = [
+            "content_hash", "survey_number", "owner_name", "seller_name",
+            "transaction_id", "previous_block_hash", "registrar_id", "verification_status", "created_at"
+        ]
+
+
+class LandParcelSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = LandParcel
+        fields = ["id", "survey_number", "village", "taluk", "district", "land_area", "created_at"]
+
+
+class OwnershipTransactionSerializer(serializers.ModelSerializer):
+    land_parcel = LandParcelSerializer(read_only=True)
+
+    class Meta:
+        model = OwnershipTransaction
+        fields = [
+            "id", "land_parcel", "seller_name", "buyer_name", "timestamp",
+            "document_hash", "previous_transaction_hash", "verification_score",
+            "fraud_score", "registrar_id", "status"
+        ]
+
+
+class TransferRequestSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = TransferRequest
+        fields = [
+            "id", "survey_number", "seller_name", "buyer_name", "uploaded_file",
+            "status", "verification_result", "registrar_notes", "content_hash",
+            "created_at", "completed_at"
+        ]
+        read_only_fields = ["verification_result", "content_hash", "created_at", "completed_at"]
+
+
+class TransferRequestCreateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = TransferRequest
+        fields = ["id", "survey_number", "seller_name", "buyer_name", "uploaded_file"]
+
+    def create(self, validated_data):
+        request = TransferRequest.objects.create(**validated_data)
+        from .services.transfer import TransferPipeline
+        return TransferPipeline().run(request)

@@ -2,8 +2,12 @@ import { useEffect, useState } from "react";
 import { createVerification, getCapabilities } from "./api/client";
 import ResultPanel from "./components/ResultPanel";
 import UploadForm from "./components/UploadForm";
+import TransferForm from "./components/TransferForm";
+import RegistrarPortal from "./components/RegistrarPortal";
+import ProvenanceExplorer from "./components/ProvenanceExplorer";
 
 export default function App() {
+  const [activeTab, setActiveTab] = useState("verification");
   const [job, setJob] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -28,78 +32,79 @@ export default function App() {
   return (
     <>
       <header>
-        <a className="brand" href="/"><span>ಧ</span> Dhara Verify</a>
-        <div className="prototype">Research prototype</div>
+        <a className="brand" href="/"><span>L</span> LandGuard AI</a>
+        <nav className="nav-tabs">
+          <button
+            className={`nav-link ${activeTab === "verification" ? "active" : ""}`}
+            onClick={() => setActiveTab("verification")}
+          >
+            Document Verification
+          </button>
+          <button
+            className={`nav-link ${activeTab === "transfer" ? "active" : ""}`}
+            onClick={() => setActiveTab("transfer")}
+          >
+            Transfer Ownership
+          </button>
+          <button
+            className={`nav-link ${activeTab === "registrar" ? "active" : ""}`}
+            onClick={() => setActiveTab("registrar")}
+          >
+            Registrar Portal
+          </button>
+          <button
+            className={`nav-link ${activeTab === "provenance" ? "active" : ""}`}
+            onClick={() => setActiveTab("provenance")}
+          >
+            Provenance Explorer
+          </button>
+        </nav>
       </header>
-      <main>
-        <section className="hero">
-          <div>
-            <div className="eyebrow">Trust, with evidence</div>
-            <h1>Land records deserve<br />a closer look.</h1>
-          </div>
-          <p>Compare uploaded records with a curated knowledge base, immutable hashes, and explainable risk signals.</p>
-        </section>
 
-        <section className="pipeline-flow">
-          <div className="section-label">System Architecture</div>
-          <h3>Multi-Agent AI & Blockchain Verification Pipeline</h3>
-          <div className="pipeline-steps">
-            <div className={`step ${busy ? "active" : job ? "done" : ""}`}>
-              <div className="step-num">{job ? "✓" : "1"}</div>
-              <div className="step-content">
-                <strong>OCR Engine</strong>
-                <span>PaddleOCR Kannada</span>
+      <main>
+        {activeTab === "verification" && (
+          <>
+            <section className="hero">
+              <div>
+                <div className="eyebrow">Government of Karnataka — Revenue Department</div>
+                <h1>LandGuard AI<br />Verification Portal</h1>
               </div>
+              <p>Securely verify land records, submit ownership transfer requests, authorize sale deeds, and explore blockchain-anchored title provenance histories.</p>
+            </section>
+
+            {error && <div className="error-banner">{error}</div>}
+            <div className="workspace">
+              <UploadForm busy={busy} onSubmit={submit} />
+              <ResultPanel job={job} />
             </div>
-            <div className={`step ${busy ? "active" : job ? "done" : ""}`}>
-              <div className="step-num">{job ? "✓" : "2"}</div>
-              <div className="step-content">
-                <strong>LayoutLMv3</strong>
-                <span>NLP Field Alignment</span>
-              </div>
-            </div>
-            <div className={`step ${busy ? "active" : job ? "done" : ""}`}>
-              <div className="step-num">{job ? "✓" : "3"}</div>
-              <div className="step-content">
-                <strong>S-BERT + FAISS</strong>
-                <span>Duplicate Owner Check</span>
-              </div>
-            </div>
-            <div className={`step ${busy ? "active" : job ? "done" : ""}`}>
-              <div className="step-num">{job ? "✓" : "4"}</div>
-              <div className="step-content">
-                <strong>Autoencoder</strong>
-                <span>ML Anomaly Detector</span>
-              </div>
-            </div>
-            <div className={`step ${busy ? "active" : job ? "done" : ""}`}>
-              <div className="step-num">{job ? "✓" : "5"}</div>
-              <div className="step-content">
-                <strong>YOLOv8</strong>
-                <span>Boundary Sketch Check</span>
-              </div>
-            </div>
-            <div className={`step ${busy ? "active" : job ? "done" : ""}`}>
-              <div className="step-num">{job ? "✓" : "6"}</div>
-              <div className="step-content">
-                <strong>Hyperledger</strong>
-                <span>On-Chain Trust Anchor</span>
-              </div>
-            </div>
-          </div>
-        </section>
-        {error && <div className="error-banner">{error}</div>}
-        {capabilities && capabilities.ledger.backend === "local_ledger" && (
-          <div className="runtime-banner">
-            Development runtime: local ledger and transparent fallback engines are active.
-          </div>
+          </>
         )}
-        <div className="workspace">
-          <UploadForm busy={busy} onSubmit={submit} />
-          <ResultPanel job={job} />
-        </div>
+
+        {activeTab === "transfer" && (
+          <section className="tab-section">
+            <div className="workspace-single">
+              <TransferForm />
+            </div>
+          </section>
+        )}
+
+        {activeTab === "registrar" && (
+          <section className="tab-section">
+            <div className="workspace-single">
+              <RegistrarPortal />
+            </div>
+          </section>
+        )}
+
+        {activeTab === "provenance" && (
+          <section className="tab-section">
+            <div className="workspace-single">
+              <ProvenanceExplorer />
+            </div>
+          </section>
+        )}
       </main>
-      <footer>Decision support only — not a substitute for official land records or legal due diligence.</footer>
+      <footer>Decision support only - not a substitute for official land records or legal due diligence.</footer>
     </>
   );
 }

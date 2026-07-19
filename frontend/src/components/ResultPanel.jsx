@@ -16,14 +16,15 @@ export default function ResultPanel({ job }) {
     return <section className="result-card"><div className="verdict danger">Processing failed</div><p>{job.error_message}</p></section>;
   }
   const result = job.result;
-  const labels = { verified: "Verified", manual_review: "Manual review", not_verified: "Not verified" };
-  const tone = result.verdict === "verified" ? "good" : result.verdict === "manual_review" ? "warn" : "danger";
+  const labels = { verified: "Verified", manual_review: "Manual review", not_verified: "Not verified", tampered: "Tampered", already_exists: "Already exists" };
+  const tone = result.verdict === "verified" ? "good" : result.verdict === "already_exists" ? "good" : result.verdict === "tampered" ? "danger" : result.verdict === "manual_review" ? "warn" : "danger";
   const signals = [
     ["OCR", percentage(result.ocr?.confidence), result.ocr?.engine],
     ["Trusted match", percentage(result.knowledge_base?.similarity), result.knowledge_base?.matched ? "Record found" : "No record found"],
     ["Ledger", result.blockchain?.verified === true ? "Verified" : result.blockchain?.verified === false ? "Not found" : "Unavailable", result.blockchain?.backend],
     ["Fraud risk", result.fraud?.level || "Unknown", `${percentage(result.fraud?.score)} score`],
     ["Boundary", result.boundary?.status?.replaceAll("_", " "), result.boundary?.reason || "-"],
+    ["Knowledge base", result.knowledge_base_training?.ready ? "Trained" : "Pending", result.knowledge_base_training?.document_count ? `${result.knowledge_base_training.document_count} records` : "No trusted records"],
   ];
 
   return (

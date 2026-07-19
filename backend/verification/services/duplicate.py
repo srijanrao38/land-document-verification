@@ -9,9 +9,9 @@ def get_sentence_transformer():
     global _model_cache
     if _model_cache is None:
         from sentence_transformers import SentenceTransformer
-        # Use a lightweight multilingual model suitable for Kannada and English
         model_name = os.getenv("SENTENCE_BERT_MODEL_NAME", "paraphrase-multilingual-MiniLM-L12-v2")
-        _model_cache = SentenceTransformer(model_name)
+        model_path = os.getenv("SENTENCE_BERT_MODEL_PATH", model_name)
+        _model_cache = SentenceTransformer(model_path, local_files_only=True)
     return _model_cache
 
 
@@ -28,7 +28,7 @@ class DuplicateOwnershipDetector:
         try:
             import faiss
             model = get_sentence_transformer()
-        except ImportError:
+        except Exception:
             return self._fallback_detect(owner, matched_document)
 
         try:
@@ -114,4 +114,3 @@ class DuplicateOwnershipDetector:
 
     def _not_run(self, reason: str) -> dict:
         return {"status": "not_run", "detected": None, "engine": self.engine_name, "matches": [], "reason": reason}
-

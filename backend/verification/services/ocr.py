@@ -32,13 +32,23 @@ class OCRService:
         except ImportError:
             return "", 0.0, "paddleocr_not_installed"
         try:
-            ocr = PaddleOCR(
-                lang=os.getenv("PADDLE_OCR_LANG", "kannada"),
-                use_doc_orientation_classify=True,
-                use_doc_unwarping=True,
-            )
+            lang = os.getenv("PADDLE_OCR_LANG", "kannada")
+            try:
+                ocr = PaddleOCR(
+                    lang=lang,
+                    use_doc_orientation_classify=True,
+                    use_doc_unwarping=True,
+                    enable_mkldnn=False,
+                )
+            except ValueError:
+                ocr = PaddleOCR(
+                    lang="en",
+                    use_doc_orientation_classify=True,
+                    use_doc_unwarping=True,
+                    enable_mkldnn=False,
+                )
             if hasattr(ocr, "ocr"):
-                result = ocr.ocr(path, cls=True)
+                result = ocr.ocr(path)
             else:
                 result = ocr.predict(path)
         except Exception as exc:
@@ -53,18 +63,28 @@ class OCRService:
         except ImportError:
             return "", 0.0, "paddleocr_or_pymupdf_not_installed"
         try:
-            ocr = PaddleOCR(
-                lang=os.getenv("PADDLE_OCR_LANG", "kannada"),
-                use_doc_orientation_classify=True,
-                use_doc_unwarping=True,
-            )
+            lang = os.getenv("PADDLE_OCR_LANG", "kannada")
+            try:
+                ocr = PaddleOCR(
+                    lang=lang,
+                    use_doc_orientation_classify=True,
+                    use_doc_unwarping=True,
+                    enable_mkldnn=False,
+                )
+            except ValueError:
+                ocr = PaddleOCR(
+                    lang="en",
+                    use_doc_orientation_classify=True,
+                    use_doc_unwarping=True,
+                    enable_mkldnn=False,
+                )
             pages = []
             with fitz.open(path) as document:
                 for page in document:
                     pixmap = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
                     image = np.frombuffer(pixmap.samples, dtype=np.uint8).reshape(pixmap.height, pixmap.width, pixmap.n)
                     if hasattr(ocr, "ocr"):
-                        res = ocr.ocr(image, cls=True)
+                        res = ocr.ocr(image)
                         if res:
                             pages.extend(res)
                     else:

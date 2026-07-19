@@ -31,3 +31,43 @@ export async function getCapabilities() {
 export function reportUrl(id) {
   return `${API_BASE}/verifications/${id}/report/`;
 }
+
+export async function listTransfers() {
+  return parseResponse(await fetch(`${API_BASE}/transfers/`));
+}
+
+export async function createTransfer({ surveyNumber, sellerName, buyerName, file }) {
+  const body = new FormData();
+  body.append("survey_number", surveyNumber);
+  body.append("seller_name", sellerName);
+  body.append("buyer_name", buyerName);
+  body.append("uploaded_file", file);
+  const response = await fetch(`${API_BASE}/transfers/`, { method: "POST", body });
+  return parseResponse(response);
+}
+
+export async function approveTransfer(id, notes, registrarId) {
+  const response = await fetch(`${API_BASE}/transfers/${id}/approve/`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ registrar_notes: notes, registrar_id: registrarId }),
+  });
+  return parseResponse(response);
+}
+
+export async function rejectTransfer(id, notes) {
+  const response = await fetch(`${API_BASE}/transfers/${id}/reject/`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ registrar_notes: notes }),
+  });
+  return parseResponse(response);
+}
+
+export async function getProvenance(surveyNumber) {
+  return parseResponse(await fetch(`${API_BASE}/provenance/${surveyNumber}/`));
+}
+
+export function transferReportUrl(id) {
+  return `${API_BASE}/transfers/${id}/report/`;
+}

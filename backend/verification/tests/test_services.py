@@ -1,4 +1,5 @@
 import os
+import tempfile
 from unittest.mock import MagicMock
 from django.test import TestCase
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -6,6 +7,8 @@ from verification.models import TrustedDocument
 from verification.services.duplicate import DuplicateOwnershipDetector
 from verification.services.fraud import FraudDetector
 from verification.services.boundary import BoundaryVerifier
+from verification.services.training import KnowledgeBaseTrainer
+from verification.services.ledger import LocalChainLedger
 
 
 class AIServicesTests(TestCase):
@@ -106,3 +109,18 @@ class AIServicesTests(TestCase):
         result = verifier.verify("survey_sketch", "some_path.png", self.td)
         self.assertEqual(result["status"], "not_run")
         self.assertIn("YOLO weights not found", result["reason"])
+
+    def test_trainer_builds_embedding_index_for_trusted_documents(self):
+        trainer = KnowledgeBaseTrainer()
+        artifact = trainer.train_from_documents([self.td], persist=False)
+        self.assertTrue(artifact["ready"])
+        self.assertEqual(artifact["document_count"], 1)
+        self.assertGreaterEqual(artifact["embedding_dim"], 1)
+
+    def test_local_chain_ledger_creates_verifiable_entries(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ledger = LocalChainLedger(storage_path=os.path.join(tmpdir, "ledger.jsonl"))
+            entry = ledger.anchor("hash-123", "125", "Ramesh Gowda")
+            self.assertEqual(entry.content_hash, "hash-123")
+            self.assertTrue(os.path.exists(os.path.join(tmpdir, "ledger.jsonl")))
+            self.assertEqual(ledger.lookup("hash-123").transaction_id, entry.transaction_id)

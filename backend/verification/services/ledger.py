@@ -4,6 +4,7 @@ import uuid
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from verification.models import LedgerEntry
+from .chain_ledger import LocalChainLedger
 
 
 class LocalLedger:
@@ -11,17 +12,45 @@ class LocalLedger:
 
     backend_name = "local_ledger"
 
-    def lookup(self, content_hash: str) -> LedgerEntry | None:
-        return LedgerEntry.objects.filter(content_hash=content_hash).first()
+    def __init__(self):
+        self._chain_ledger = LocalChainLedger()
 
-    def anchor(self, content_hash: str, survey_number: str, owner_name: str) -> LedgerEntry:
+    def lookup(self, content_hash: str) -> LedgerEntry | None:
+        db_entry = LedgerEntry.objects.filter(content_hash=content_hash).first()
+        if db_entry:
+            return db_entry
+        return self._chain_ledger.lookup(content_hash)
+
+    def anchor(
+        self,
+        content_hash: str,
+        survey_number: str,
+        owner_name: str,
+        seller_name: str = "",
+        previous_block_hash: str = "",
+        registrar_id: str = "",
+        verification_status: str = "approved"
+    ) -> LedgerEntry:
         entry, _ = LedgerEntry.objects.get_or_create(
             content_hash=content_hash,
             defaults={
                 "survey_number": survey_number,
-                "owner_name": owner_name,
+                "owner_name": owner_name,  # Buyer name
+                "seller_name": seller_name,
+                "previous_block_hash": previous_block_hash,
+                "registrar_id": registrar_id,
+                "verification_status": verification_status,
                 "transaction_id": f"local-{uuid.uuid4()}",
             },
+        )
+        self._chain_ledger.anchor(
+            content_hash=content_hash,
+            survey_number=survey_number,
+            owner_name=owner_name,
+            seller_name=seller_name,
+            previous_block_hash=previous_block_hash,
+            registrar_id=registrar_id,
+            verification_status=verification_status
         )
         return entry
 
@@ -51,26 +80,55 @@ class HyperledgerFabricGateway:
                     "content_hash": local_entry.content_hash,
                     "survey_number": local_entry.survey_number,
                     "owner_name": local_entry.owner_name,
+                    "seller_name": getattr(local_entry, "seller_name", ""),
+                    "previous_block_hash": getattr(local_entry, "previous_block_hash", ""),
+                    "registrar_id": getattr(local_entry, "registrar_id", ""),
+                    "verification_status": getattr(local_entry, "verification_status", ""),
                     "transaction_id": f"{local_entry.transaction_id} (fallback)",
                 })
             return None
 
-    def anchor(self, content_hash: str, survey_number: str, owner_name: str):
+    def anchor(
+        self,
+        content_hash: str,
+        survey_number: str,
+        owner_name: str,
+        seller_name: str = "",
+        previous_block_hash: str = "",
+        registrar_id: str = "",
+        verification_status: str = "approved"
+    ):
         try:
             payload = self._request("POST", "/documents", {
                 "content_hash": content_hash,
                 "survey_number": survey_number,
-                "owner_name": owner_name,
+                "owner_name": owner_name,  # Buyer name
+                "seller_name": seller_name,
+                "previous_block_hash": previous_block_hash,
+                "registrar_id": registrar_id,
+                "verification_status": verification_status,
             })
             return RemoteLedgerEntry(payload)
         except Exception as exc:
             # Log error and anchor in local database ledger
             print(f"Fabric Gateway anchor failed: {exc}. Falling back to local ledger.")
-            local_entry = self._local_fallback.anchor(content_hash, survey_number, owner_name)
+            local_entry = self._local_fallback.anchor(
+                content_hash=content_hash,
+                survey_number=survey_number,
+                owner_name=owner_name,
+                seller_name=seller_name,
+                previous_block_hash=previous_block_hash,
+                registrar_id=registrar_id,
+                verification_status=verification_status
+            )
             return RemoteLedgerEntry({
                 "content_hash": local_entry.content_hash,
                 "survey_number": local_entry.survey_number,
                 "owner_name": local_entry.owner_name,
+                "seller_name": getattr(local_entry, "seller_name", ""),
+                "previous_block_hash": getattr(local_entry, "previous_block_hash", ""),
+                "registrar_id": getattr(local_entry, "registrar_id", ""),
+                "verification_status": getattr(local_entry, "verification_status", ""),
                 "transaction_id": f"{local_entry.transaction_id} (fallback)",
             })
 
@@ -101,6 +159,10 @@ class RemoteLedgerEntry:
         self.content_hash = payload.get("content_hash", "")
         self.survey_number = payload.get("survey_number", "")
         self.owner_name = payload.get("owner_name", "")
+        self.seller_name = payload.get("seller_name", "")
+        self.previous_block_hash = payload.get("previous_block_hash", "")
+        self.registrar_id = payload.get("registrar_id", "")
+        self.verification_status = payload.get("verification_status", "")
         self.transaction_id = payload.get("transaction_id", "")
 
 
