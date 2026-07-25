@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import os
 import tempfile
 from pathlib import Path
@@ -13,7 +15,15 @@ class BoundaryVerifier:
         if document_type != "survey_sketch":
             return {"status": "not_applicable", "matched": None, "engine": None}
         
-        model_path = self.weights_path or "yolov8n.pt"
+        # Determine model path
+        default_local_weights = Path(__file__).resolve().parent.parent.parent / "yolov8n.pt"
+        if self.weights_path:
+            model_path = self.weights_path
+        elif default_local_weights.is_file():
+            model_path = str(default_local_weights)
+        else:
+            model_path = "yolov8n.pt"
+
         is_preset = model_path in ("yolov8n.pt", "yolov8s.pt", "yolov8m.pt", "yolov8l.pt", "yolov8x.pt")
         
         if not is_preset and not Path(model_path).is_file():
@@ -46,7 +56,11 @@ class BoundaryVerifier:
                 except Exception as e:
                     return {"status": "failed", "matched": None, "engine": "yolov8", "reason": f"PDF render failed: {e}"}
 
-            trusted_path = trusted_document.source_file.path
+            try:
+                trusted_path = trusted_document.source_file.path
+            except (AttributeError, NotImplementedError):
+                return {"status": "failed", "matched": None, "engine": "yolov8", "reason": "Trusted document file path is invalid or unreadable"}
+
             if trusted_path.lower().endswith(".pdf"):
                 try:
                     import fitz
@@ -99,9 +113,14 @@ class BoundaryVerifier:
     @staticmethod
     def _class_counts(model, path: str) -> dict:
         counts = {}
-        for result in model.predict(path, verbose=False):
-            for class_id in result.boxes.cls.tolist():
-                name = result.names[int(class_id)]
-                counts[name] = counts.get(name, 0) + 1
+        results = model.predict(path, verbose=False)
+        for result in results:
+            if result.boxes is not None and getattr(result.boxes, "cls", None) is not None:
+                for class_id in result.boxes.cls.tolist():
+                    idx = int(class_id)
+                    if hasattr(result, "names") and isinstance(result.names, dict) and idx in result.names:
+                        name = result.names[idx]
+                    else:
+                        name = str(idx)
+                    counts[name] = counts.get(name, 0) + 1
         return counts
-

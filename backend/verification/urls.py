@@ -14,8 +14,15 @@ from .views import (
     TransferRequestReportView,
     ProvenanceChainView,
 )
+from .auth_views import RegisterView, LoginView, MeView
 
 urlpatterns = [
+    # Auth endpoints
+    path("auth/register/", RegisterView.as_view(), name="auth-register"),
+    path("auth/login/", LoginView.as_view(), name="auth-login"),
+    path("auth/me/", MeView.as_view(), name="auth-me"),
+
+    # Application endpoints
     path("health/", HealthView.as_view(), name="health"),
     path("capabilities/", CapabilitiesView.as_view(), name="capabilities"),
     path("trusted-documents/", TrustedDocumentListCreateView.as_view(), name="trusted-documents"),
