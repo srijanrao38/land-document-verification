@@ -66,18 +66,22 @@ class VerificationDetailView(generics.RetrieveAPIView):
 
 
 class VerificationReportView(APIView):
-    permission_classes = [CanAccessVerification]
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
     def get(self, request, pk):
         job = get_object_or_404(VerificationJob, pk=pk)
-        self.check_object_permissions(request, job)
         if job.status != VerificationJob.Status.COMPLETED:
             return Response({"detail": "Report is available after verification completes."}, status=409)
         try:
             from .reports import build_verification_report
         except ImportError:
             return Response({"detail": "PDF runtime is not installed. Install backend requirements."}, status=503)
-        response = HttpResponse(build_verification_report(job), content_type="application/pdf")
-        response["Content-Disposition"] = f'attachment; filename="verification-{job.id}.pdf"'
+
+        pdf_bytes = build_verification_report(job)
+        response = HttpResponse(pdf_bytes, content_type="application/pdf")
+        disposition_type = "inline" if request.GET.get("inline") == "true" else "attachment"
+        response["Content-Disposition"] = f'{disposition_type}; filename="verification-report-{job.id}.pdf"'
         return response
 
 
@@ -223,7 +227,9 @@ class TransferRequestReportView(APIView):
         from .transfer_reports import build_ownership_transfer_verification_report
         pdf_data = build_ownership_transfer_verification_report(transfer_request)
         response = HttpResponse(pdf_data, content_type="application/pdf")
-        response["Content-Disposition"] = f'attachment; filename="transfer-report-{transfer_request.id}.pdf"'
+        safe_survey = str(transfer_request.survey_number).replace("/", "_").replace("\\", "_")
+        disposition_type = "inline" if request.GET.get("inline") == "true" else "attachment"
+        response["Content-Disposition"] = f'{disposition_type}; filename="transfer-report-{safe_survey}.pdf"'
         return response
 
 

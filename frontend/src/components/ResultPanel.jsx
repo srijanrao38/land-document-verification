@@ -1,8 +1,12 @@
-import { reportUrl } from "../api/client";
+import { useState } from "react";
+import { reportUrl, downloadPdfReport, openPdfInNewTab } from "../api/client";
 
 const percentage = (value) => `${Math.round((value || 0) * 100)}%`;
 
 export default function ResultPanel({ job }) {
+  const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState("");
+
   if (!job) {
     return (
       <section className="result-card empty-state">
@@ -26,6 +30,32 @@ export default function ResultPanel({ job }) {
     ["Boundary", result.boundary?.status?.replaceAll("_", " "), result.boundary?.reason || "-"],
     ["Knowledge base", result.knowledge_base_training?.ready ? "Trained" : "Pending", result.knowledge_base_training?.document_count ? `${result.knowledge_base_training.document_count} records` : "No trusted records"],
   ];
+
+  const handleDownload = async (e) => {
+    e.preventDefault();
+    setDownloading(true);
+    setDownloadError("");
+    try {
+      await downloadPdfReport(reportUrl(job.id), `verification-report-${job.id.slice(0, 8)}.pdf`);
+    } catch (err) {
+      setDownloadError(err.message);
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  const handleViewOnline = async (e) => {
+    e.preventDefault();
+    setDownloading(true);
+    setDownloadError("");
+    try {
+      await openPdfInNewTab(reportUrl(job.id));
+    } catch (err) {
+      setDownloadError(err.message);
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   return (
     <section className="result-card">
@@ -62,7 +92,25 @@ export default function ResultPanel({ job }) {
         <summary>Runtime limitations</summary>
         <ul>{result.limitations.map((item) => <li key={item}>{item}</li>)}</ul>
       </details>
-      <a className="report-link" href={reportUrl(job.id)}>Download verification report</a>
+      {downloadError && <div className="error-banner">{downloadError}</div>}
+      <div className="pdf-actions-row" style={{ display: "flex", gap: "10px", marginTop: "12px", marginBottom: "12px" }}>
+        <button
+          className="btn btn-secondary"
+          onClick={handleViewOnline}
+          disabled={downloading}
+          style={{ flex: 1 }}
+        >
+          👁️ View PDF Online
+        </button>
+        <button
+          className="btn btn-primary btn-download-pdf"
+          onClick={handleDownload}
+          disabled={downloading}
+          style={{ flex: 1 }}
+        >
+          {downloading ? "Generating..." : "📥 Download PDF"}
+        </button>
+      </div>
       <small className="integrity">Integrity seal: {job.integrity_seal?.slice(0, 16) || "pending"}...</small>
     </section>
   );

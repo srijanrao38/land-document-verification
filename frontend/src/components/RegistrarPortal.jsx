@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { approveTransfer, listTransfers, rejectTransfer, transferReportUrl } from "../api/client";
+import { approveTransfer, listTransfers, rejectTransfer, transferReportUrl, downloadPdfReport, openPdfInNewTab } from "../api/client";
 
 export default function RegistrarPortal() {
   const [transfers, setTransfers] = useState([]);
@@ -241,14 +241,40 @@ export default function RegistrarPortal() {
                     </p>
                   )}
                   {(selected.status === "approved" || selected.status === "rejected") && (
-                    <a
-                      href={transferReportUrl(selected.id)}
-                      className="btn btn-secondary btn-download"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Download Transfer Verification Report (PDF)
-                    </a>
+                    <div className="pdf-actions-row" style={{ display: "flex", gap: "10px", marginTop: "12px" }}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        style={{ flex: 1 }}
+                        onClick={async () => {
+                          try {
+                            await openPdfInNewTab(transferReportUrl(selected.id));
+                          } catch (err) {
+                            alert(err.message);
+                          }
+                        }}
+                      >
+                        👁️ View PDF Online
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-primary"
+                        style={{ flex: 1 }}
+                        onClick={async () => {
+                          try {
+                            const safeSurvey = String(selected.survey_number || "report").replace(/[\/\\:*?"<>|]/g, "_");
+                            await downloadPdfReport(
+                              transferReportUrl(selected.id),
+                              `transfer-report-${safeSurvey}.pdf`
+                            );
+                          } catch (err) {
+                            alert(err.message);
+                          }
+                        }}
+                      >
+                        📥 Download PDF
+                      </button>
+                    </div>
                   )}
                 </div>
               )}

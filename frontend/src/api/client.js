@@ -70,7 +70,7 @@ export async function getCapabilities() {
 }
 
 export function reportUrl(id) {
-  return `${API_BASE}/verifications/${id}/report/`;
+  return `${API_BASE}/verifications/${id}/report.pdf`;
 }
 
 export async function listTransfers() {
@@ -114,5 +114,56 @@ export async function getProvenance(surveyNumber) {
 }
 
 export function transferReportUrl(id) {
-  return `${API_BASE}/transfers/${id}/report/`;
+  return `${API_BASE}/transfers/${id}/report.pdf`;
+}
+
+export async function downloadPdfReport(url, defaultFilename = "verification-report.pdf") {
+  const response = await fetch(url, {
+    headers: getAuthHeaders(),
+  });
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`Report download failed (${response.status}): ${errorText}`);
+  }
+  const blobData = await response.blob();
+  const pdfBlob = new Blob([blobData], { type: "application/pdf" });
+  
+  const cleanName = defaultFilename.replace(/[\/\\:*?"<>|]/g, "_");
+  const filename = cleanName.endsWith(".pdf") ? cleanName : `${cleanName}.pdf`;
+
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      try {
+        const dataUrl = reader.result;
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = filename;
+        link.setAttribute("download", filename);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        resolve();
+      } catch (err) {
+        reject(err);
+      }
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(pdfBlob);
+  });
+}
+
+export async function openPdfInNewTab(url) {
+  const inlineUrl = url.includes("?") ? `${url}&inline=true` : `${url}?inline=true`;
+  const response = await fetch(inlineUrl, {
+    headers: getAuthHeaders(),
+  });
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`Report preview failed (${response.status}): ${errorText}`);
+  }
+  const blobData = await response.blob();
+  const pdfBlob = new Blob([blobData], { type: "application/pdf" });
+  const blobUrl = window.URL.createObjectURL(pdfBlob);
+  window.open(blobUrl, "_blank");
 }
